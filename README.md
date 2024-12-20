@@ -17,11 +17,11 @@ A Next.js application that generates AI images based on song lyrics. Simply ente
 
 ## Tech Stack
 
-- Next.js 13
-- TypeScript
-- Tailwind CSS
-- shadcn/ui components
-- Replicate API for image generation
+- Next.js
+- Tailwind CSS & shadcn/ui components
+- Replicate API for image generation with Flux 1.1 Pro model
+- Genius API for lyrics
+- OpenAI API for image prompt generation
 
 ## Getting Started
 
@@ -31,9 +31,12 @@ A Next.js application that generates AI images based on song lyrics. Simply ente
 npm install
 ```
 
-3. Create a `.env.local` file with your Replicate API key:
+3. Create a `.env` file with your API-keys:
 ```bash
-REPLICATE_API_TOKEN=your_api_key_here
+REPLICATE_API_TOKEN=your_replicate_api_token
+GENIUS_CLIENT_ID=your_genius_client_id
+GENIUS_ACCESS_TOKEN=your_genius_access_token
+OPENAI_API_KEY=your_openai_api_key
 ```
 
 4. Run the development server:
@@ -52,20 +55,6 @@ The app uses the following flow:
 3. AI generates creative prompts based on the lyrics
 4. Each prompt is used to generate an image using Replicate's Flux model
 5. Images are displayed in a grid with hover controls for regeneration and download
-
-## Key Components
-
-- Main page: 
-```typescript:app/page.tsx
-startLine: 1
-endLine: 17
-```
-
-- Song form component:
-```typescript:components/song-form.tsx
-startLine: 1
-endLine: 202
-```
 
 ## License
 

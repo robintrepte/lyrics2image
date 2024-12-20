@@ -64,7 +64,7 @@ export function SongForm() {
       const imagePrompts = await Promise.all(
         prompts.map(async (prompt) => {
           const imageUrl = await generateImage(
-            includeSongTitle ? `${title} - ${prompt}` : prompt,
+            prompt,
             aspectRatio,
             modelVersion
           );
@@ -132,7 +132,7 @@ export function SongForm() {
               htmlFor="includeSongTitle"
               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
             >
-              Include song title in image
+              Text in image
             </Label>
           </div>
           <Button 

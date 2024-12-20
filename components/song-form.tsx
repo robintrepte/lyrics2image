@@ -11,8 +11,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 
 type AspectRatio = '1:1' | '16:9' | '9:16';
+type ModelVersion = 'black-forest-labs/flux-1.1-pro' | 'black-forest-labs/flux-1.1-pro-ultra';
 
 export function SongForm() {
   const [songTitle, setSongTitle] = useState('');
@@ -25,6 +28,8 @@ export function SongForm() {
   const [error, setError] = useState<string | null>(null);
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>('1:1');
   const [loadingImages, setLoadingImages] = useState<{ [key: number]: boolean }>({});
+  const [includeSongTitle, setIncludeSongTitle] = useState(false);
+  const [modelVersion, setModelVersion] = useState<ModelVersion>('black-forest-labs/flux-1.1-pro');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,12 +54,20 @@ export function SongForm() {
         albumArtUrl: fetchedLyrics.albumArtUrl
       });
 
-      const prompts = await generateImagePrompts(fetchedLyrics.lyrics);
+      const prompts = await generateImagePrompts(
+        fetchedLyrics.lyrics,
+        fetchedLyrics.title,
+        includeSongTitle
+      );
       console.log('Generated prompts:', prompts);
       
       const imagePrompts = await Promise.all(
         prompts.map(async (prompt) => {
-          const imageUrl = await generateImage(prompt, aspectRatio);
+          const imageUrl = await generateImage(
+            includeSongTitle ? `${title} - ${prompt}` : prompt,
+            aspectRatio,
+            modelVersion
+          );
           return { prompt, imageUrl };
         })
       );
@@ -94,6 +107,34 @@ export function SongForm() {
               <SelectItem value="9:16">Portrait (9:16)</SelectItem>
             </SelectContent>
           </Select>
+          <Select
+            value={modelVersion}
+            onValueChange={(value: ModelVersion) => setModelVersion(value)}
+            disabled={loading}
+          >
+            <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectValue placeholder="Select model" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="black-forest-labs/flux-1.1-pro">Flux Pro</SelectItem>
+              <SelectItem value="black-forest-labs/flux-1.1-pro-ultra">Flux Pro Ultra</SelectItem>
+            </SelectContent>
+          </Select>
+          
+          <div className="flex items-center space-x-2">
+            <Checkbox
+              id="includeSongTitle"
+              checked={includeSongTitle}
+              onCheckedChange={(checked) => setIncludeSongTitle(checked as boolean)}
+              disabled={loading}
+            />
+            <Label
+              htmlFor="includeSongTitle"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Include song title in image
+            </Label>
+          </div>
           <Button 
             type="submit" 
             disabled={loading || !songTitle.trim()}
@@ -139,7 +180,11 @@ export function SongForm() {
                       onClick={async () => {
                         try {
                           setLoadingImages(prev => ({ ...prev, [index]: true }));
-                          const newImageUrl = await generateImage(image.prompt, aspectRatio);
+                          const newImageUrl = await generateImage(
+                            includeSongTitle ? `${title} - ${image.prompt}` : image.prompt,
+                            aspectRatio,
+                            modelVersion
+                          );
                           setImages(images.map((img, i) => 
                             i === index ? { ...img, imageUrl: newImageUrl } : img
                           ));

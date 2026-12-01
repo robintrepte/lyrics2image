@@ -8,6 +8,10 @@ const openai = new OpenAI({
 export async function POST(request: Request) {
   const { lyrics, songTitle, includeSongTitle } = await request.json();
 
+  if (typeof lyrics !== 'string' || !lyrics.trim()) {
+    return NextResponse.json({ error: 'Lyrics are required' }, { status: 400 });
+  }
+
   try {
     const completion = await openai.chat.completions.create({
       model: "gpt-4o-mini",
@@ -32,6 +36,7 @@ export async function POST(request: Request) {
     
     return NextResponse.json({ prompts });
   } catch (error) {
+    console.error('OpenAI API error:', error);
     return NextResponse.json({ error: 'Failed to generate prompts' }, { status: 500 });
   }
 }

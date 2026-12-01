@@ -36,3 +36,8 @@ next-env.d.ts
 
 # env files with secrets
 .env
+
+# editors and logs
+.vscode/
+.idea/
+*.log

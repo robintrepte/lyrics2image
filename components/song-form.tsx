@@ -177,7 +177,7 @@ export function SongForm() {
                             aspectRatio,
                             modelVersion
                           );
-                          setImages(images.map((img, i) => 
+                          setImages(prev => prev.map((img, i) =>
                             i === index ? { ...img, imageUrl: newImageUrl } : img
                           ));
                         } catch (error) {

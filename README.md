@@ -48,6 +48,16 @@ npm run dev
 
 5. Open [http://localhost:3005](http://localhost:3005) in your browser
 
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server on port 3005 |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build on port 3005 |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run the TypeScript compiler without emitting files |
+
 ## Project Structure
 
 - `app/` - Next.js pages and API routes (`lyrics`, `generate-prompts`, `generate-image`)

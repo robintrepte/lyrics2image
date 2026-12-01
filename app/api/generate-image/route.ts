@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import Replicate from 'replicate';
+import { isAspectRatio, isModelVersion } from '@/lib/models';
 
 const replicate = new Replicate({
   auth: process.env.REPLICATE_API_TOKEN,
@@ -28,7 +29,17 @@ interface UltraInput extends BaseInput {
 
 export async function POST(request: Request) {
   const { prompt, aspectRatio, modelVersion } = await request.json();
-  
+
+  if (typeof prompt !== 'string' || !prompt.trim()) {
+    return NextResponse.json({ error: 'Prompt is required' }, { status: 400 });
+  }
+  if (!isModelVersion(modelVersion)) {
+    return NextResponse.json({ error: 'Unsupported model' }, { status: 400 });
+  }
+  if (!isAspectRatio(aspectRatio)) {
+    return NextResponse.json({ error: 'Unsupported aspect ratio' }, { status: 400 });
+  }
+
   try {
     const baseInput: BaseInput = {
       prompt,

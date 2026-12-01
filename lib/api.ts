@@ -1,9 +1,16 @@
-import { LyricsResponse, ImagePrompt } from '@/lib/types';
+import { LyricsResponse } from '@/lib/types';
+
+async function parseResponse<T>(response: Response): Promise<T> {
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data?.error || `Request failed with status ${response.status}`);
+  }
+  return data as T;
+}
 
 export async function getLyrics(songTitle: string): Promise<LyricsResponse> {
   const response = await fetch(`/api/lyrics?title=${encodeURIComponent(songTitle)}`);
-  const data: LyricsResponse = await response.json();
-  return data;
+  return parseResponse<LyricsResponse>(response);
 }
 
 export async function generateImagePrompts(
@@ -16,7 +23,7 @@ export async function generateImagePrompts(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ lyrics, songTitle, includeSongTitle }),
   });
-  const data = await response.json();
+  const data = await parseResponse<{ prompts: string[] }>(response);
   return data.prompts;
 }
 
@@ -30,6 +37,6 @@ export async function generateImage(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ prompt, aspectRatio, modelVersion }),
   });
-  const data = await response.json();
+  const data = await parseResponse<{ imageUrl: string }>(response);
   return data.imageUrl;
 }

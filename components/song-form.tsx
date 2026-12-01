@@ -74,7 +74,8 @@ export function SongForm() {
       setImages(imagePrompts);
       console.log('Generated images:', imagePrompts);
     } catch (error) {
-      setError('Failed to generate images. Please try again.');
+      const message = error instanceof Error ? error.message : '';
+      setError(message ? `${message}. Please try again.` : 'Failed to generate images. Please try again.');
       console.error('Error:', error);
     } finally {
       setLoading(false);

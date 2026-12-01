@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { AspectRatio, ModelVersion, DEFAULT_MODEL } from '@/lib/models';
+import { AspectRatio, ModelVersion, DEFAULT_MODEL, ASPECT_RATIO_CLASSES } from '@/lib/models';
 
 
 export function SongForm() {
@@ -154,9 +154,7 @@ export function SongForm() {
             {image.imageUrl && (
               <div className={cn(
                 'relative',
-                aspectRatio === '1:1' && 'aspect-square',
-                aspectRatio === '16:9' && 'aspect-video',
-                aspectRatio === '9:16' && 'aspect-[9/16]'
+                ASPECT_RATIO_CLASSES[aspectRatio]
               )}>
                 <img
                   src={image.imageUrl}

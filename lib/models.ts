@@ -18,3 +18,9 @@ export function isModelVersion(value: unknown): value is ModelVersion {
 export function isAspectRatio(value: unknown): value is AspectRatio {
   return typeof value === 'string' && (ASPECT_RATIOS as readonly string[]).includes(value);
 }
+
+export const ASPECT_RATIO_CLASSES: Record<AspectRatio, string> = {
+  '1:1': 'aspect-square',
+  '16:9': 'aspect-video',
+  '9:16': 'aspect-[9/16]',
+};

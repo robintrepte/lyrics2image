@@ -46,19 +46,12 @@ export function SongForm() {
       setTitle(fetchedLyrics.title);
       setArtist(fetchedLyrics.artist);
       setAlbumArtUrl(fetchedLyrics.albumArtUrl || null);
-      console.log('Debug lyrics state:', {
-        lyrics: fetchedLyrics.lyrics,
-        title: fetchedLyrics.title,
-        artist: fetchedLyrics.artist,
-        albumArtUrl: fetchedLyrics.albumArtUrl
-      });
 
       const prompts = await generateImagePrompts(
         fetchedLyrics.lyrics,
         fetchedLyrics.title,
         includeSongTitle
       );
-      console.log('Generated prompts:', prompts);
       
       const imagePrompts = await Promise.all(
         prompts.map(async (prompt) => {
@@ -72,7 +65,6 @@ export function SongForm() {
       );
       
       setImages(imagePrompts);
-      console.log('Generated images:', imagePrompts);
     } catch (error) {
       const message = error instanceof Error ? error.message : '';
       setError(message ? `${message}. Please try again.` : 'Failed to generate images. Please try again.');

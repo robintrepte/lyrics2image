@@ -209,7 +209,8 @@ export function SongForm() {
                           const link = document.createElement('a');
                           link.href = url;
                           const sanitizedTitle = title?.replace(/[^a-z0-9]/gi, '-').toLowerCase() || 'untitled';
-                          link.download = `${sanitizedTitle}-image-${index + 1}.jpg`;
+                          const extension = blob.type.split('/')[1]?.replace('jpeg', 'jpg') || 'jpg';
+                          link.download = `${sanitizedTitle}-image-${index + 1}.${extension}`;
                           document.body.appendChild(link);
                           link.click();
                           document.body.removeChild(link);

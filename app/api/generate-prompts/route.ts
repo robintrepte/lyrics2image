@@ -32,7 +32,11 @@ export async function POST(request: Request) {
     });
 
     const content = completion.choices[0].message.content || '';
-    const prompts = content.split('\n').filter(line => line.trim()).slice(0, 3);
+    const prompts = content
+      .split('\n')
+      .map(line => line.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim())
+      .filter(Boolean)
+      .slice(0, 3);
     
     return NextResponse.json({ prompts });
   } catch (error) {

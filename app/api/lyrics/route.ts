@@ -37,7 +37,8 @@ export async function GET(request: Request) {
     const html = await lyricsResponse.text();
     
     // Parse the HTML
-    const root = parse(html);
+    // Genius separates lines with <br>, which .text would drop
+    const root = parse(html.replace(/<br\s*\/?>/gi, '\n'));
     const lyricsElements = root.querySelectorAll('[data-lyrics-container="true"]');
     let lyrics = '';
     

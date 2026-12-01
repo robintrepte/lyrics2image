@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     }
 
     const searchData = await response.json();
-    const song = searchData.response?.hits[0]?.result;
+    const song = searchData.response?.hits?.[0]?.result;
 
     if (!song) {
       return NextResponse.json({ error: 'Song not found' }, { status: 404 });

@@ -13,9 +13,8 @@ import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { AspectRatio, ModelVersion, DEFAULT_MODEL } from '@/lib/models';
 
-type AspectRatio = '1:1' | '16:9' | '9:16';
-type ModelVersion = 'black-forest-labs/flux-1.1-pro' | 'black-forest-labs/flux-1.1-pro-ultra';
 
 export function SongForm() {
   const [songTitle, setSongTitle] = useState('');
@@ -29,7 +28,7 @@ export function SongForm() {
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>('1:1');
   const [loadingImages, setLoadingImages] = useState<{ [key: number]: boolean }>({});
   const [includeSongTitle, setIncludeSongTitle] = useState(false);
-  const [modelVersion, setModelVersion] = useState<ModelVersion>('black-forest-labs/flux-1.1-pro');
+  const [modelVersion, setModelVersion] = useState<ModelVersion>(DEFAULT_MODEL);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

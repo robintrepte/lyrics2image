@@ -1,3 +1,5 @@
+[![CI](https://github.com/robintrepte/lyrics2image/actions/workflows/ci.yml/badge.svg)](https://github.com/robintrepte/lyrics2image/actions/workflows/ci.yml)
+
 # Song Lyrics Image Generator
 
 A Next.js application that generates AI images based on song lyrics. Simply enter a song title, and the app will:

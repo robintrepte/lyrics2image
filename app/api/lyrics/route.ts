@@ -34,6 +34,10 @@ export async function GET(request: Request) {
 
     // Fetch the actual lyrics page
     const lyricsResponse = await fetch(song.url);
+    if (!lyricsResponse.ok) {
+      console.error('Genius lyrics page error:', lyricsResponse.status);
+      return NextResponse.json({ error: 'Failed to load lyrics page' }, { status: 502 });
+    }
     const html = await lyricsResponse.text();
     
     // Parse the HTML
@@ -61,7 +65,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ 
       lyrics,
       title: song.title,
-      artist: song.primary_artist.name,
+      artist: song.primary_artist?.name ?? 'Unknown Artist',
       albumArtUrl: song.song_art_image_url,
       url: song.url
     });

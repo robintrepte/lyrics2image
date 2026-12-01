@@ -173,7 +173,7 @@ export function SongForm() {
                         try {
                           setLoadingImages(prev => ({ ...prev, [index]: true }));
                           const newImageUrl = await generateImage(
-                            includeSongTitle ? `${title} - ${image.prompt}` : image.prompt,
+                            image.prompt,
                             aspectRatio,
                             modelVersion
                           );

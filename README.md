@@ -46,6 +46,13 @@ npm run dev
 
 5. Open [http://localhost:3005](http://localhost:3005) in your browser
 
+## Project Structure
+
+- `app/` - Next.js pages and API routes (`lyrics`, `generate-prompts`, `generate-image`)
+- `components/` - UI components, including the main `song-form.tsx`
+- `lib/` - API client, shared types, model definitions and prompt text
+- `hooks/` - React hooks
+
 ## How It Works
 
 The app uses the following flow:

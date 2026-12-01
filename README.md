@@ -33,7 +33,7 @@ A Next.js application that generates AI images based on song lyrics. Simply ente
 npm install
 ```
 
-3. Create a `.env` file with your API-keys:
+3. Copy `.env.example` to `.env` and fill in your API keys:
 ```bash
 REPLICATE_API_TOKEN=your_replicate_api_token
 GENIUS_CLIENT_ID=your_genius_client_id
